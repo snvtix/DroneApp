@@ -26,6 +26,7 @@ android {
     // Wybór i ochrona bibliotek natywnych (.so) DJI
     packaging {
         jniLibs {
+            useLegacyPackaging = true
             pickFirsts.add("lib/arm64-v8a/libc++_shared.so")
             pickFirsts.add("lib/armeabi-v7a/libc++_shared.so")
             keepDebugSymbols.addAll(
@@ -96,4 +97,5 @@ dependencies {
     compileOnly("com.dji:dji-sdk-v5-aircraft-provided:5.21.0")
     // Moduł UXSDK (skoro skopiowałaś już ten folder do projektu)
     implementation(project(":android-sdk-v5-uxsdk"))
+    implementation("com.iqiyi.xcrash:xcrash-android-lib:3.1.0")
 }
